@@ -4,12 +4,12 @@ const reviewSchema = new mongoose.Schema(
   {
     clientId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "profile",
+      ref: "Profile",
       required: true,
     },
     workerId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "worker",
+      ref: "Worker",
       required: true,
     },
     rating: {

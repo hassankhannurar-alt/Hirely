@@ -85,8 +85,6 @@ const Contact = () => {
       content: (
         <p className="text-sm text-gray-500 leading-relaxed">
           Bannu, KPK, Pakistan
-          <br />
-          Govt. PG College Bannu
         </p>
       ),
     },
@@ -168,7 +166,7 @@ const Contact = () => {
   return (
     <div className="min-h-screen bg-gray-50 font-serif overflow-x-hidden">
       {/* Animated Hero */}
-      <section className="relative bg-[#0b1628] text-white py-24 px-6 text-center overflow-hidden">
+      <section className="relative bg-gradient-to-tr from-[#0b1628] via-slate-700 to-[#1e3a5f] text-white py-24 px-6 text-center overflow-hidden">
         {/* Glowing orbs */}
         <div className="absolute top-[-60px] left-[-60px] w-72 h-72 bg-blue-700 opacity-20 rounded-full blur-3xl animate-pulse" />
         <div
@@ -180,7 +178,7 @@ const Contact = () => {
           <span className="inline-block bg-slate-700 text-slate-300 text-xs font-sans px-3 py-1 rounded-full mb-4 tracking-widest uppercase">
             Contact Us
           </span>
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4">Get in Touch</h1>
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4 ">Get in Touch</h1>
           <p className="text-slate-400 text-base max-w-2xl mx-auto leading-relaxed">
             Have a question about Hirely, need support, or want to collaborate?
             We'd love to hear from you.

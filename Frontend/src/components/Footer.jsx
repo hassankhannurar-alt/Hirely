@@ -121,7 +121,7 @@ const Footer = () => {
 
   return (
     /* Exactly matching the ultra-premium hot pink dynamic flow from your screen layout */
-    <footer className="bg-gradient-to-tr from-[#d946ef] via-[#ec4899] to-[#f43f5e] text-white pt-16 pb-8 font-sans overflow-hidden relative border-t border-white/20">
+    <footer className="bg-gradient-to-tr from-[#0b1628] via-slate-700 to-[#1e3a5f] text-white pt-16 pb-8 font-sans overflow-hidden relative border-t border-white/20">
       {/* Dynamic Water Ripple Interface */}
       <canvas
         ref={canvasRef}
@@ -195,7 +195,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={item.label}
-                  className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#ec4899] hover:shadow-[0_8px_20px_rgba(0,0,0,0.1)]"
+                  className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#0b1628] hover:shadow-[0_8px_20px_rgba(0,0,0,0.1)]"
                 >
                   <svg
                     className="w-5 h-5"

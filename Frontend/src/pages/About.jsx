@@ -155,7 +155,7 @@ export default function About() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-tr from-rose-50 via-white to-white font-serif antialiased text-slate-900 relative overflow-hidden pt-12 pb-28 md:pt-20">
+    <div className="min-h-screen bg-gradient-to-tr from-slate-50 via-white to-white font-serif antialiased text-slate-900 relative overflow-hidden pt-12 pb-28 md:pt-20">
       {/* Interactive Ripples Canvas */}
       <canvas
         ref={canvasRef}
@@ -163,18 +163,18 @@ export default function About() {
       />
 
       {/* Decorative Static Blobs */}
-      <div className="absolute top-[-10%] right-[-10%] w-[45vw] h-[45vw] max-w-[500px] rounded-full bg-gradient-to-br from-pink-400/10 to-rose-300/20 blur-3xl pointer-events-none animate-pulse duration-[8000ms]" />
-      <div className="absolute bottom-[20%] left-[-10%] w-[40vw] h-[40vw] max-w-[400px] rounded-full bg-gradient-to-tr from-fuchsia-400/10 to-pink-300/10 blur-3xl pointer-events-none animate-pulse duration-[10000ms]" />
+      <div className="absolute top-[-10%] right-[-10%] w-[45vw] h-[45vw] max-w-[500px] rounded-full bg-gradient-to-br from-[#0b1628]/10 to-slate-500/10 blur-3xl pointer-events-none animate-pulse duration-[8000ms]" />
+      <div className="absolute bottom-[20%] left-[-10%] w-[40vw] h-[40vw] max-w-[400px] rounded-full bg-gradient-to-tr from-[#0b1628]/10 to-slate-600/10 blur-3xl pointer-events-none animate-pulse duration-[10000ms]" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-24">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-pink-600 bg-pink-50 border border-pink-100/80 shadow-sm mb-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-[#0b1628] bg-[#0b1628]/10 border border-[#0b1628]/20 shadow-sm mb-4">
             ✨ Connecting Skills to Needs
           </span>
           <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
             About{" "}
-            <span className="bg-gradient-to-r from-pink-600 via-rose-500 to-fuchsia-600 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#0b1628] via-slate-700 to-slate-600 bg-clip-text text-transparent">
               Hirely
             </span>
           </h1>
@@ -193,7 +193,7 @@ export default function About() {
               key={i}
               className="flex flex-col gap-1 sm:border-r last:border-none border-slate-200/60 last:pr-0 cursor-default hover:scale-105 transition-transform duration-300"
             >
-              <span className="text-4xl md:text-5xl font-black bg-gradient-to-r from-pink-600 to-rose-500 bg-clip-text text-transparent">
+              <span className="text-4xl md:text-5xl font-black bg-gradient-to-r from-[#0b1628] to-slate-700 bg-clip-text text-transparent">
                 {stat.value}
               </span>
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 mt-1">
@@ -225,7 +225,7 @@ export default function About() {
           </div>
 
           <div className="relative">
-            <div className="w-full h-64 md:h-80 rounded-3xl bg-gradient-to-br from-pink-500 via-rose-500 to-fuchsia-600 p-8 flex flex-col justify-between shadow-xl relative overflow-hidden group">
+            <div className="w-full h-64 md:h-80 rounded-3xl bg-gradient-to-br from-[#0b1628] via-slate-700 to-slate-600 p-8 flex flex-col justify-between shadow-xl relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-48 h-48 bg-white/10 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500" />
               <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white shadow-inner">
                 <svg
@@ -281,7 +281,7 @@ export default function About() {
                 key={idx}
                 className="bg-white/40 backdrop-blur-sm rounded-2xl border border-white/60 p-6 shadow-sm flex flex-col gap-4 hover:-translate-y-1 hover:shadow-md transition-all duration-300"
               >
-                <div className="w-10 h-10 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center text-pink-600 shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-[#0b1628]/10 border border-[#0b1628]/20 flex items-center justify-center text-[#0b1628] shadow-sm">
                   {value.icon}
                 </div>
                 <div>
@@ -307,7 +307,7 @@ export default function About() {
         >
           <path
             d="M0,32C150,96,300,96,450,64C600,32,750,32,900,64C1050,96,1200,96,1350,64C1500,32,1650,32,1800,64L1800,120L0,120Z"
-            fill="rgba(251, 113, 133, 0.15)"
+            fill="rgba(11, 22, 40, 0.14)"
           />
         </svg>
       </div>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import logo from "../assets/logo.png";
 
 // Bannu ke mukhtalif ilaqon ke sath updated testimonials array
 const testimonials = [
@@ -145,10 +146,10 @@ export default function Login({ onNavigate }) {
 
   return (
     /* font-serif class attached here wraps all child typography automatically */
-    <div className="relative min-h-[calc(100vh-64px)] w-full bg-gradient-to-tr from-rose-100 via-pink-50 to-white font-serif antialiased flex items-center justify-center text-slate-900 overflow-hidden py-6 md:py-12">
+    <div className="relative min-h-[calc(100vh-64px)] w-full bg-gradient-to-tr from-slate-100 via-slate-50 to-white font-serif antialiased flex items-center justify-center text-slate-900 overflow-hidden py-6 md:py-12">
       {/* BACKGROUND ANIMATED BLOBS */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] max-w-[600px] rounded-full bg-gradient-to-br from-pink-400/20 to-rose-300/30 blur-3xl animate-pulse duration-4000 pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[45vw] h-[45vw] max-w-[500px] rounded-full bg-gradient-to-tr from-fuchsia-400/20 to-pink-300/20 blur-3xl animate-pulse duration-3000 delay-1000 pointer-events-none" />
+      <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] max-w-[600px] rounded-full bg-gradient-to-br from-[#0b1628]/15 to-slate-600/15 blur-3xl animate-pulse duration-4000 pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[45vw] h-[45vw] max-w-[500px] rounded-full bg-gradient-to-tr from-[#0b1628]/15 to-slate-600/15 blur-3xl animate-pulse duration-3000 delay-1000 pointer-events-none" />
 
       {/* Main Container Card */}
       <div className="relative z-10 w-full max-w-6xl mx-4 bg-white/40 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/50 overflow-hidden grid lg:grid-cols-12 min-h-[600px]">
@@ -157,7 +158,7 @@ export default function Login({ onNavigate }) {
           initial={{ opacity: 0, x: -120 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 relative bg-gradient-to-br from-pink-500 via-rose-500 to-fuchsia-600 flex flex-col justify-between p-8 md:p-12 text-white overflow-hidden"
+          className="lg:col-span-5 relative bg-gradient-to-br from-[#0b1628] via-slate-700 to-slate-600 flex flex-col justify-between p-8 md:p-12 text-white overflow-hidden"
         >
           <div className="absolute inset-0 bg-white/5 backdrop-blur-[1px] pointer-events-none" />
           <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white/[0.04] pointer-events-none" />
@@ -174,30 +175,15 @@ export default function Login({ onNavigate }) {
               {/* Logo */}
               <motion.div
                 variants={itemVariants}
-                className="flex items-center gap-3 mb-10"
+                className="flex items-center justify-center gap-3 mb-10"
               >
-                <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shadow-xl backdrop-blur-md">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                    <rect
-                      x="2"
-                      y="7"
-                      width="20"
-                      height="14"
-                      rx="2"
-                      stroke="white"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M8 7V5a4 4 0 018 0v2"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                <div className="flex items-center justify-center gap-2 mb-4 ">
+                  <img
+                    src={logo}
+                    alt="Hirely"
+                    className="h-14 w-auto object-contain brightness-0 invert drop-shadow-[0_4px_10px_rgba(0,0,0,0.15)]"
+                  />
                 </div>
-                <span className="text-3xl font-extrabold tracking-tight text-white">
-                  Hirely
-                </span>
               </motion.div>
 
               <motion.h2
@@ -208,7 +194,7 @@ export default function Login({ onNavigate }) {
               </motion.h2>
               <motion.p
                 variants={itemVariants}
-                className="text-sm text-pink-100 leading-relaxed mb-10"
+                className="text-sm text-slate-100 leading-relaxed mb-10"
               >
                 Sign in to manage your projects, connect with workers, and grow
                 your business.
@@ -229,7 +215,7 @@ export default function Login({ onNavigate }) {
                       <span className="text-xl font-extrabold tracking-tight">
                         {num}
                       </span>
-                      <span className="text-[10px] text-pink-100/70 text-center mt-0.5 whitespace-nowrap">
+                      <span className="text-[10px] text-slate-100/70 text-center mt-0.5 whitespace-nowrap">
                         {lbl}
                       </span>
                     </div>
@@ -254,14 +240,14 @@ export default function Login({ onNavigate }) {
                 "{currentReview.review}"
               </p>
               <div className="flex items-center gap-3 pt-3 border-t border-white/10">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-white to-pink-100 text-pink-600 flex items-center justify-center text-xs font-bold flex-shrink-0 shadow-md">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-white to-slate-100 text-[#0b1628] flex items-center justify-center text-xs font-bold flex-shrink-0 shadow-md">
                   {currentReview.initials}
                 </div>
                 <div>
                   <div className="text-sm font-semibold">
                     {currentReview.name}
                   </div>
-                  <div className="text-xs text-pink-200 mt-0.5">
+                  <div className="text-xs text-slate-200 mt-0.5">
                     Client, {currentReview.city}
                   </div>
                 </div>
@@ -392,7 +378,7 @@ export default function Login({ onNavigate }) {
                     </svg>
                   </span>
                   <input
-                    className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-900 bg-slate-50 outline-none transition focus:border-pink-500 focus:bg-white focus:ring-2 focus:ring-pink-500/10 placeholder:text-slate-400 font-serif"
+                    className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-900 bg-slate-50 outline-none transition focus:border-[#0b1628] focus:bg-white focus:ring-2 focus:ring-[#0b1628]/10 placeholder:text-slate-400 font-serif"
                     type="email"
                     name="email"
                     placeholder="you@example.com"
@@ -415,7 +401,7 @@ export default function Login({ onNavigate }) {
                   </label>
                   <a
                     href="#"
-                    className="text-xs font-semibold text-pink-600 hover:underline no-underline"
+                    className="text-xs font-semibold text-[#0b1628] hover:underline no-underline"
                   >
                     Forgot password?
                   </a>
@@ -435,7 +421,7 @@ export default function Login({ onNavigate }) {
                     </svg>
                   </span>
                   <input
-                    className="w-full pl-10 pr-11 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-900 bg-slate-50 outline-none transition focus:border-pink-500 focus:bg-white focus:ring-2 focus:ring-pink-500/10 placeholder:text-slate-400 font-serif"
+                    className="w-full pl-10 pr-11 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-900 bg-slate-50 outline-none transition focus:border-[#0b1628] focus:bg-white focus:ring-2 focus:ring-[#0b1628]/10 placeholder:text-slate-400 font-serif"
                     type={showPass ? "text" : "password"}
                     name="password"
                     placeholder="Enter your password"
@@ -491,7 +477,7 @@ export default function Login({ onNavigate }) {
                     checked={remember}
                     onChange={(e) => setRemember(e.target.checked)}
                   />
-                  <div className="w-4 h-4 border-[1.5px] border-slate-300 rounded bg-slate-50 peer-checked:bg-pink-600 peer-checked:border-pink-600 transition-all flex items-center justify-center">
+                  <div className="w-4 h-4 border-[1.5px] border-slate-300 rounded bg-slate-50 peer-checked:bg-[#0b1628] peer-checked:border-[#0b1628] transition-all flex items-center justify-center">
                     {remember && (
                       <svg width="9" height="9" viewBox="0 0 12 12" fill="none">
                         <polyline
@@ -517,7 +503,7 @@ export default function Login({ onNavigate }) {
                 whileTap={{ scale: 0.99 }}
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 mt-1 bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-600 text-white font-bold text-base rounded-xl shadow-lg hover:opacity-95 transition-all disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 border-none cursor-pointer font-serif"
+                className="w-full py-3.5 mt-1 bg-gradient-to-r from-[#0b1628] via-slate-700 to-slate-600 text-white font-bold text-base rounded-xl shadow-lg hover:opacity-95 transition-all disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 border-none cursor-pointer font-serif"
               >
                 {loading ? (
                   <>
@@ -540,7 +526,7 @@ export default function Login({ onNavigate }) {
               Don't have an account?{" "}
               <button
                 onClick={() => onNavigate?.("register")}
-                className="text-pink-600 font-bold hover:underline bg-transparent border-none cursor-pointer p-0 text-sm font-serif"
+                className="text-[#0b1628] font-bold hover:underline bg-transparent border-none cursor-pointer p-0 text-sm font-serif"
               >
                 Create one free
               </button>

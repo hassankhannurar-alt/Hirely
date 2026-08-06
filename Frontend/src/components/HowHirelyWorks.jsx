@@ -214,7 +214,7 @@ const HowHirelyWorks = () => {
   return (
     <section
       ref={sectionRef}
-      className="bg-gradient-to-b from-white via-pink-50/20 to-white py-28 px-6 relative overflow-hidden font-serif"
+      className="bg-gradient-to-b from-white via-slate-50 to-white py-28 px-6 relative overflow-hidden font-serif"
     >
       {/* Injecting CSS Keyframes directly for moving background lines */}
       <style>{`
@@ -228,7 +228,7 @@ const HowHirelyWorks = () => {
       `}</style>
 
       {/* Modern Background Blur Shapes */}
-      <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-pink-100/40 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-[#0b1628]/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-80 h-80 bg-blue-50/50 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
@@ -240,13 +240,13 @@ const HowHirelyWorks = () => {
             transform: isVisible ? "translateY(0)" : "translateY(40px)",
           }}
         >
-          <span className="text-xs font-bold tracking-[0.2em] text-pink-600 uppercase bg-pink-100/70 px-4 py-2 rounded-full border border-pink-200/50 inline-block shadow-sm">
+          <span className="text-xs font-bold tracking-[0.2em] text-[#0b1628] uppercase bg-[#0b1628]/10 px-4 py-2 rounded-full border border-[#0b1628]/20 inline-block shadow-sm">
             Workflow Ecosystem
           </span>
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-950 mt-5 tracking-tight leading-none">
             How Hirely Works
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-pink-500 to-rose-400 mx-auto mt-5 rounded-full" />
+          <div className="w-16 h-1 bg-gradient-to-r from-[#0b1628] to-slate-700 mx-auto mt-5 rounded-full" />
           <p className="text-gray-500 mt-4 text-base leading-relaxed">
             Get your job completed effortlessly with our seamless, transparent,
             and step-by-step local service marketplace.
@@ -271,22 +271,22 @@ const HowHirelyWorks = () => {
               />
               <path
                 d="M 0 10 Q 250 30 500 10 T 1000 10"
-                stroke="url(#pink-grad)"
+                stroke="url(#accent-grad)"
                 strokeWidth="2.5"
                 className="animated-flow-line opacity-80"
                 fill="none"
               />
               <defs>
                 <linearGradient
-                  id="pink-grad"
+                  id="accent-grad"
                   x1="0%"
                   y1="0%"
                   x2="100%"
                   y2="0%"
                 >
-                  <stop offset="0%" stopColor="#3b82f6" />
-                  <stop offset="50%" stopColor="#ec4899" />
-                  <stop offset="100%" stopColor="#9333ea" />
+                  <stop offset="0%" stopColor="#0b1628" />
+                  <stop offset="50%" stopColor="#334155" />
+                  <stop offset="100%" stopColor="#1d4ed8" />
                 </linearGradient>
               </defs>
             </svg>
@@ -305,7 +305,7 @@ const HowHirelyWorks = () => {
               }}
             >
               {/* Massive Modern Step Watermark Counter */}
-              <div className="absolute top-2 text-[5rem] font-black text-gray-100/50 select-none transition-all duration-500 group-hover:text-pink-100/30 group-hover:scale-110 z-0 leading-none">
+              <div className="absolute top-2 text-[5rem] font-black text-gray-100/50 select-none transition-all duration-500 group-hover:text-[#0b1628]/20 group-hover:scale-110 z-0 leading-none">
                 {step.num}
               </div>
 

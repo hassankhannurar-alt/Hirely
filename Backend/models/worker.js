@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 const workerSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "profile",
+    ref: "Profile",
   },
   category: [String],
   location: {
@@ -11,10 +11,6 @@ const workerSchema = new mongoose.Schema({
     required: true,
   },
   pricing: [Number],
-  rating: {
-    type: Number,
-    default: 0,
-  },
   rating: {
     type: Number,
     default: 0,
@@ -29,6 +25,29 @@ const workerSchema = new mongoose.Schema({
   },
   city: {
     type: String,
+  },
+  profession: {
+    type: String,
+  },
+  experience: {
+    type: String,
+  },
+  description: {
+    type: String,
+  },
+  profileImage: {
+    type: String,
+  },
+  serviceCharges: {
+    type: Number,
+  },
+  availability: {
+    type: Boolean,
+    default: true,
+  },
+  featured: {
+    type: Boolean,
+    default: false,
   },
 });
 

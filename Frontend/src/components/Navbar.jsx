@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-// Logo file ko yahan import kiya hai
+// Logo file
 import logoImg from "../assets/logo.png";
 
 const Navbar = () => {
@@ -16,11 +16,13 @@ const Navbar = () => {
     setIsOpen(false);
   };
 
-  // Active link styling helper with serif font
+  // Fixed active style: Weight change hata kar color aur subtle indicator diya hai
   const activeStyle = ({ isActive }) =>
-    isActive
-      ? "text-slate-900 font-bold md:px-3 md:py-2 font-serif text-[17px]"
-      : "text-gray-700 hover:text-slate-900 md:px-3 md:py-2 font-serif text-[17px] transition-colors duration-200";
+    `relative text-[16px] font-medium font-serif transition-colors duration-200 md:px-1 md:py-2 ${
+      isActive
+        ? "text-[#0b1628] after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#0b1628]"
+        : "text-gray-600 hover:text-[#0b1628]"
+    }`;
 
   return (
     <nav className="bg-white shadow-sm sticky top-0 z-50 font-serif">
@@ -37,7 +39,7 @@ const Navbar = () => {
             </Link>
           </div>
 
-          {/* 2. Desktop Navigation Links (Updated) */}
+          {/* 2. Desktop Navigation Links */}
           <div className="hidden md:flex space-x-8 items-center">
             <NavLink to="/" className={activeStyle}>
               Home
@@ -60,13 +62,13 @@ const Navbar = () => {
           <div className="hidden md:flex items-center space-x-6">
             <Link
               to="/login"
-              className="text-gray-700 hover:text-slate-900 font-serif text-[17px] font-medium transition-colors"
+              className="text-gray-700 hover:text-[#0b1628] font-serif text-[16px] font-medium transition-colors duration-200"
             >
               Sign In
             </Link>
             <Link
               to="/register"
-              className="bg-[#1e293b] text-white px-6 py-2.5 rounded-md font-serif text-[16px] font-medium hover:bg-slate-800 transition-colors shadow-sm"
+              className="bg-[#1e293b] text-white px-6 py-2.5 rounded-md font-serif text-[16px] font-medium hover:bg-slate-800 transition-colors duration-200 shadow-sm"
             >
               Get Started
             </Link>
@@ -116,12 +118,12 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* 5. Mobile Menu Dropdown Panel (Updated Links) */}
+      {/* 5. Mobile Menu Dropdown Panel */}
       <div
         className={`${isOpen ? "block" : "hidden"} md:hidden bg-white border-t border-gray-100 shadow-lg`}
         id="mobile-menu"
       >
-        <div className="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+        <div className="px-4 pt-3 pb-6 space-y-3 flex flex-col">
           <NavLink to="/" onClick={closeMenu} className={activeStyle}>
             Home
           </NavLink>
@@ -142,7 +144,7 @@ const Navbar = () => {
             <Link
               to="/login"
               onClick={closeMenu}
-              className="text-center text-gray-700 hover:text-slate-900 py-2 font-serif text-[17px]"
+              className="text-center text-gray-700 hover:text-slate-900 py-2 font-serif text-[16px]"
             >
               Sign In
             </Link>
