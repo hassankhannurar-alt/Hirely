@@ -1,58 +1,96 @@
+import mongoose from "mongoose";
 import Review from "../models/review.js";
 import Worker from "../models/worker.js";
+import Booking from "../models/booking.js";
+
+const updateWorkerReviewStats = async (workerId) => {
+  const reviews = await Review.find({ workerId });
+  const total = reviews.reduce((acc, item) => acc + item.rating, 0);
+  const avgRating = reviews.length
+    ? Number((total / reviews.length).toFixed(2))
+    : 0;
+
+  const worker = await Worker.findById(workerId);
+  if (!worker) {
+    throw new Error("Worker not found!");
+  }
+
+  worker.rating = avgRating;
+  worker.numReviews = reviews.length;
+  worker.featured =
+    worker.rating >= 4.8 && worker.numReviews >= 5 && worker.availability;
+
+  await worker.save();
+
+  return { worker, avgRating, totalReviews: reviews.length };
+};
 
 export const createReview = async (req, res) => {
   try {
-    const { clientId, workerId, rating, comment } = req.body;
+    const clientId = req.user?.id;
+    const { workerId, rating, comment } = req.body;
 
-    if (!clientId || !workerId || !rating) {
+    if (!clientId) {
+      return res.status(401).json({ message: "Authentication required." });
+    }
+
+    if (!workerId || !rating) {
       return res.status(400).json({ message: "Review data missing!" });
+    }
+
+    const safeRating = Number(rating);
+    if (!Number.isFinite(safeRating) || safeRating < 1 || safeRating > 5) {
+      return res.status(400).json({
+        message: "Rating must be a number between 1 and 5.",
+      });
+    }
+
+    if (!mongoose.isValidObjectId(workerId)) {
+      return res.status(400).json({ message: "Invalid worker id." });
+    }
+
+    const worker = await Worker.findById(workerId);
+    if (!worker) {
+      return res.status(404).json({ message: "Worker not found!" });
+    }
+
+    const alreadyReviewed = await Review.findOne({ clientId, workerId });
+    if (alreadyReviewed) {
+      return res.status(400).json({
+        message: "You have already reviewed this worker.",
+      });
+    }
+
+    const hasCompletedBooking = await Booking.exists({
+      clientId,
+      workerId,
+      status: "completed",
+    });
+
+    if (!hasCompletedBooking) {
+      return res.status(403).json({
+        message:
+          "You can only review a worker after completing a booking with them.",
+      });
     }
 
     const review = await Review.create({
       clientId,
       workerId,
-      rating,
-      comment,
+      rating: safeRating,
+      comment: comment?.trim() || "",
     });
 
-    // Get all reviews of this worker
-    const reviews = await Review.find({ workerId });
+    const { worker: updatedWorker } = await updateWorkerReviewStats(workerId);
 
-    // Calculate total rating
-    const total = reviews.reduce((acc, item) => acc + item.rating, 0);
-
-    // Calculate average rating
-    const avgRating = total / reviews.length;
-
-    // Find worker
-    const worker = await Worker.findById(workerId);
-
-    if (!worker) {
-      return res.status(404).json({ message: "Worker not found!" });
-    }
-
-    // Update rating and review count
-    worker.rating = avgRating;
-    worker.numReviews = reviews.length;
-
-    // Featured Worker Logic
-    if (worker.rating >= 4.8 && worker.numReviews >= 5 && worker.availability) {
-      worker.featured = true;
-    } else {
-      worker.featured = false;
-    }
-
-    // Save worker
-    await worker.save();
-
-    return res.status(200).json({
+    return res.status(201).json({
       message: "Review added successfully.",
       review,
-      worker,
+      worker: updatedWorker,
     });
   } catch (error) {
     return res.status(500).json({
+      message: "Could not create review.",
       error: error.message,
     });
   }
@@ -62,16 +100,14 @@ export const getReviewsByWorker = async (req, res) => {
   try {
     const { workerId } = req.params;
 
-    // workerId se saare reviews find karein
     const reviews = await Review.find({ workerId })
-      .populate("clientId", "name profileImage") // Client ka name aur pic lene ke liye
+      .populate("clientId", "name image")
       .sort({ createdAt: -1 });
 
-    // Response key name "reviews" (spelling correct)
     return res.status(200).json({
       success: true,
       count: reviews.length,
-      reviews, // Isme rating, comment, createdAt sab aayega
+      reviews,
     });
   } catch (error) {
     return res.status(500).json({
@@ -84,7 +120,7 @@ export const getReviewsByWorker = async (req, res) => {
 export const getLatestReviews = async (req, res) => {
   try {
     const reviews = await Review.find()
-      .populate("clientId", "name")
+      .populate("clientId", "name image")
       .populate({
         path: "workerId",
         select: "profession profileImage userId",
@@ -96,7 +132,6 @@ export const getLatestReviews = async (req, res) => {
       .sort({ createdAt: -1 })
       .limit(6);
 
-    // Shape the response as required
     const shaped = reviews.map((review) => ({
       _id: review._id,
       rating: review.rating,
@@ -104,6 +139,7 @@ export const getLatestReviews = async (req, res) => {
       createdAt: review.createdAt,
       client: {
         name: review.clientId?.name || "Anonymous",
+        profileImage: review.clientId?.image || "",
       },
       worker: {
         name: review.workerId?.userId?.name || "Professional Worker",

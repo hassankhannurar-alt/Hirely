@@ -7,9 +7,6 @@ import WhyChooseHirely from "../components/WhyChooseHirely";
 import Testimonials from "../components/Testimonials";
 import CallToAction from "../components/CallToAction";
 
-// in Home.jsx JSX:
-<PopularServices />;
-
 const Home = () => {
   const [mounted, setMounted] = useState(false);
 

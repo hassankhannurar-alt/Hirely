@@ -19,14 +19,6 @@ const slides = [
   { img: h8, label: "Tutoring & Education" },
 ];
 
-const popularSearches = [
-  "Plumber",
-  "Electrician",
-  "Carpenter",
-  "Painter",
-  "AC Technician",
-];
-
 const stats = [
   {
     icon: (
@@ -40,12 +32,12 @@ const stats = [
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
-          d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+          d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m4-4a4 4 0 100-4 4 4 0 000 4z"
         />
       </svg>
     ),
-    title: "Verified Workers",
-    label: "Background checked",
+    title: "Skilled Professionals",
+    label: "Trusted workers",
   },
   {
     icon: (
@@ -59,12 +51,12 @@ const stats = [
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
-          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+          d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2m-6 3h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h10a2 2 0 012 2v12a2 2 0 01-2 2z"
         />
       </svg>
     ),
-    title: "Secure Booking",
-    label: "Protected payments",
+    title: "Easy Booking",
+    label: "Simple process",
   },
   {
     icon: (
@@ -88,7 +80,6 @@ const stats = [
 ];
 
 const Hero = ({ mounted, slide }) => {
-  const [query, setQuery] = useState("");
   const [current, setCurrent] = useState(0);
   const [animating, setAnimating] = useState(false);
 
@@ -160,49 +151,20 @@ const Hero = ({ mounted, slide }) => {
             </p>
           </div>
 
-          {/* Interactive Search Field */}
-          <div style={slide(0.4, 0, 20)}>
-            <div className="flex flex-col sm:flex-row items-center bg-white border border-gray-200/80 rounded-2xl shadow-md sm:shadow-lg overflow-hidden max-w-lg p-1.5 sm:p-1 hover:shadow-xl focus-within:border-[#0b1628]/40 focus-within:ring-2 focus-within:ring-[#0b1628]/10 transition-all duration-300 group">
-              <div className="flex items-center w-full px-3 py-2 sm:py-0">
-                <svg
-                  className="w-5 h-5 text-gray-400 group-focus-within:text-[#0b1628] transition-colors duration-200 shrink-0"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1 0 6.5 6.5a7.5 7.5 0 0 0 10.15 10.15z"
-                  />
-                </svg>
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search for plumber, electrician, carpenter..."
-                  className="w-full px-3 py-2 text-sm font-sans text-gray-800 placeholder-gray-400 focus:outline-none bg-transparent"
-                />
-              </div>
-              <button className="w-full sm:w-auto bg-[#0b1628] hover:bg-slate-800 active:scale-95 text-white font-sans font-semibold text-sm px-6 py-3 rounded-xl transition-all duration-200 shrink-0 shadow-sm hover:shadow-md flex items-center justify-center gap-2">
-                <span>Find Worker</span>
-              </button>
-            </div>
-
-            {/* Popular Searches Pills */}
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-3.5 max-w-lg text-xs font-sans">
-              <span className="text-gray-400 font-medium mr-1">Popular:</span>
-              {popularSearches.map((term, index) => (
-                <button
-                  key={index}
-                  onClick={() => setQuery(term)}
-                  className="text-gray-600 hover:text-[#0b1628] bg-white hover:bg-slate-100 border border-gray-200/80 rounded-full px-3 py-1 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs active:translate-y-0"
-                >
-                  {term}
-                </button>
-              ))}
-            </div>
+          {/* CTA Buttons */}
+          <div style={slide(0.4, 0, 20)} className="flex flex-wrap gap-3">
+            <a
+              href="/find-workers"
+              className="bg-[#0b1628] hover:bg-slate-800 active:scale-95 text-white font-sans font-semibold text-sm px-7 py-3.5 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md"
+            >
+              Find Workers
+            </a>
+            <a
+              href="/register"
+              className="bg-white hover:bg-gray-50 active:scale-95 text-[#0b1628] font-sans font-semibold text-sm px-7 py-3.5 rounded-xl border border-gray-200 hover:border-gray-300 transition-all duration-200 shadow-sm hover:shadow-md"
+            >
+              Become a Worker
+            </a>
           </div>
 
           {/* Stats Badges */}

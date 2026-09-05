@@ -17,8 +17,18 @@ import {
 const router = express.Router();
 
 router.get("/getallbookings", getAllBookings);
-router.get("/client/:id", getClientBookings);
-router.get("/worker/:id", getWorkerBooking);
+router.get(
+  "/client/:id",
+  authMiddleware,
+  authorizedRoles("client"),
+  getClientBookings,
+);
+router.get(
+  "/worker/:id",
+  authMiddleware,
+  authorizedRoles("worker"),
+  getWorkerBooking,
+);
 router.put("/accept/:id", acceptBooking);
 router.put("/complete/:id", completeBooking);
 router.get(

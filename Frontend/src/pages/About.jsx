@@ -5,9 +5,9 @@ export default function About() {
   const canvasRef = useRef(null);
 
   const stats = [
-    { value: "50K+", label: "Skilled Workers" },
-    { value: "12K+", label: "Projects Done" },
-    { value: "98%", label: "Satisfaction Rate" },
+    { value: "Trusted", label: "Service Marketplace" },
+    { value: "Skilled", label: "Professionals" },
+    { value: "Easy", label: "Worker Discovery" },
   ];
 
   const coreValues = [
@@ -156,15 +156,9 @@ export default function About() {
 
   return (
     <div className="min-h-screen bg-gradient-to-tr from-slate-50 via-white to-white font-serif antialiased text-slate-900 relative overflow-hidden pt-12 pb-28 md:pt-20">
-      {/* Interactive Ripples Canvas */}
-      <canvas
-        ref={canvasRef}
-        className="fixed top-0 left-0 w-full h-full pointer-events-none z-0"
-      />
-
       {/* Decorative Static Blobs */}
-      <div className="absolute top-[-10%] right-[-10%] w-[45vw] h-[45vw] max-w-[500px] rounded-full bg-gradient-to-br from-[#0b1628]/10 to-slate-500/10 blur-3xl pointer-events-none animate-pulse duration-[8000ms]" />
-      <div className="absolute bottom-[20%] left-[-10%] w-[40vw] h-[40vw] max-w-[400px] rounded-full bg-gradient-to-tr from-[#0b1628]/10 to-slate-600/10 blur-3xl pointer-events-none animate-pulse duration-[10000ms]" />
+      <div className="absolute top-[-10%] right-[-10%] w-[45vw] h-[45vw] max-w-[500px] rounded-full bg-gradient-to-br from-[#0b1628]/10 to-slate-500/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-[20%] left-[-10%] w-[40vw] h-[40vw] max-w-[400px] rounded-full bg-gradient-to-tr from-[#0b1628]/10 to-slate-600/10 blur-3xl pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header Section */}
@@ -259,7 +253,7 @@ export default function About() {
                     Get Started
                   </Link>
                   <Link
-                    to="/worker"
+                    to="/find-workers"
                     className="px-4 py-2 bg-transparent text-white border border-white/40 text-xs font-bold rounded-xl hover:bg-white/10 hover:-translate-y-0.5 transition-all inline-block no-underline"
                   >
                     Find Workers

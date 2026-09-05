@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import WorkerCard from "./WorkerCard";
 import { getFeaturedWorkers } from "../services/workerApi";
 
@@ -140,12 +141,12 @@ const FeaturedWorkers = () => {
         {/* View All Button */}
         {!loading && !error && workers.length > 0 && (
           <div className="text-center mt-12">
-            <a
-              href="/worker"
+            <Link
+              to="/find-workers"
               className="inline-block bg-[#0b1628] hover:bg-slate-700 active:scale-95 text-white font-sans font-semibold px-8 py-3 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg"
             >
               View All Workers →
-            </a>
+            </Link>
           </div>
         )}
 

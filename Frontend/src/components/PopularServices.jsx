@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { FaBroom, FaWrench, FaBolt, FaHammer, FaPaintRoller, FaSnowflake, FaChalkboardTeacher, FaCar } from "react-icons/fa";
 import { FiArrowRight } from "react-icons/fi";
 
@@ -8,64 +9,64 @@ const services = [
     name: "Home Cleaning",
     desc: "Professional deep cleaning for your home.",
     color: "bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white",
-    href: "/worker?skills=cleaning",
+    href: "/find-workers?skills=cleaning",
   },
   {
     icon: FaWrench,
     name: "Plumbing Services",
     desc: "Expert plumbers for leaks, pipes & more.",
     color: "bg-cyan-50 text-cyan-600 group-hover:bg-cyan-600 group-hover:text-white",
-    href: "/worker?skills=plumbing",
+    href: "/find-workers?skills=plumbing",
   },
   {
     icon: FaBolt,
     name: "Electrical Services",
     desc: "Certified electricians for all wiring needs.",
     color: "bg-yellow-50 text-yellow-600 group-hover:bg-yellow-500 group-hover:text-white",
-    href: "/worker?skills=electrical",
+    href: "/find-workers?skills=electrical",
   },
   {
     icon: FaHammer,
     name: "Carpentry",
     desc: "Skilled carpenters for furniture & woodwork.",
     color: "bg-orange-50 text-orange-600 group-hover:bg-orange-500 group-hover:text-white",
-    href: "/worker?skills=carpentry",
+    href: "/find-workers?skills=carpentry",
   },
   {
     icon: FaPaintRoller,
     name: "Painting Services",
     desc: "Interior & exterior painting done right.",
     color: "bg-pink-50 text-pink-600 group-hover:bg-pink-500 group-hover:text-white",
-    href: "/worker?skills=painting",
+    href: "/find-workers?skills=painting",
   },
   {
     icon: FaSnowflake,
     name: "AC Repair & Installation",
     desc: "AC servicing, repair & fresh installations.",
     color: "bg-sky-50 text-sky-600 group-hover:bg-sky-500 group-hover:text-white",
-    href: "/worker?skills=ac+repair",
+    href: "/find-workers?skills=ac+repair",
   },
   {
     icon: FaChalkboardTeacher,
     name: "Home Tuition",
     desc: "Qualified tutors for all subjects & grades.",
     color: "bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white",
-    href: "/worker?skills=tuition",
+    href: "/find-workers?skills=tuition",
   },
   {
     icon: FaCar,
     name: "Auto Repair & Mechanics",
     desc: "Trusted mechanics for all vehicle repairs.",
     color: "bg-slate-100 text-slate-700 group-hover:bg-slate-700 group-hover:text-white",
-    href: "/worker?skills=auto+repair",
+    href: "/find-workers?skills=auto+repair",
   },
 ];
 
 const ServiceCard = ({ service, visible, index }) => {
   const Icon = service.icon;
   return (
-    <a
-      href={service.href}
+    <Link
+      to={service.href}
       className="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 p-6 flex flex-col gap-4 cursor-pointer"
       style={{
         opacity: visible ? 1 : 0,
@@ -93,7 +94,7 @@ const ServiceCard = ({ service, visible, index }) => {
         <span>Explore</span>
         <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
       </div>
-    </a>
+    </Link>
   );
 };
 
@@ -144,12 +145,12 @@ const PopularServices = () => {
 
         {/* Bottom CTA */}
         <div className="text-center mt-12">
-          <a
-            href="/worker"
+          <Link
+            to="/find-workers"
             className="inline-block bg-[#0b1628] hover:bg-slate-700 active:scale-95 text-white font-sans font-semibold px-8 py-3 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg"
           >
             Browse All Services →
-          </a>
+          </Link>
         </div>
 
       </div>

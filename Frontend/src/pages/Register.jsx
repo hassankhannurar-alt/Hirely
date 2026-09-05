@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import logoImg from "../assets/logo.png";
 
-export default function Register({ onNavigate }) {
+export default function Register() {
+  const navigate = useNavigate();
   const [role, setRole]             = useState("client");
   const [showPass, setShowPass]     = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -57,15 +59,19 @@ export default function Register({ onNavigate }) {
       });
       const data = await res.json();
       if (res.ok) {
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("userInfo", JSON.stringify(data.user));
+
         toast.success(data.message || `Welcome to Hirely, ${form.name}!`, { duration: 4000 });
         setForm({ name: "", city: "", phone: "", bio: "", email: "", password: "", confirm: "" });
         setAgreed(false);
         setPassStrength(0);
+        setTimeout(() => navigate("/dashboard"), 800);
       } else {
         toast.error(data.message || "Registration failed. Please try again.");
       }
-    } catch {
-      toast.error("Unable to connect to server. Check your network or Backend terminal.");
+    } catch (error) {
+      toast.error(error.message || "Unable to connect to server. Check your network or Backend terminal.");
     } finally {
       setLoading(false);
     }
@@ -137,7 +143,7 @@ export default function Register({ onNavigate }) {
                   ),
                 },
                 {
-                  val: "contractor", label: "I Want to Work",
+                  val: "worker", label: "I Want to Work",
                   icon: (
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <rect x="2" y="7" width="20" height="14" rx="2" />
@@ -356,7 +362,7 @@ export default function Register({ onNavigate }) {
             <p className="text-center mt-6 text-xs text-slate-500">
               Already have an account?{" "}
               <button
-                onClick={() => onNavigate?.("login")}
+                onClick={() => navigate("/login")}
                 className="text-[#0b1628] font-bold hover:underline bg-transparent border-none cursor-pointer p-0 text-xs"
               >
                 Sign in →
@@ -365,11 +371,6 @@ export default function Register({ onNavigate }) {
 
           </div>
         </div>
-
-        {/* Bottom trust note */}
-        <p className="text-center text-[11px] text-slate-400 mt-4">
-          🔒 Your information is secure and encrypted
-        </p>
 
       </main>
     </div>

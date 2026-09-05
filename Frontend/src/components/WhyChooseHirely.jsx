@@ -5,8 +5,8 @@ import { FaStar, FaClock, FaWallet } from "react-icons/fa";
 const features = [
   {
     icon: MdVerified,
-    title: "Verified Workers",
-    desc: "Every worker is verified before joining our platform.",
+    title: "Professional Profiles",
+    desc: "Workers create detailed profiles showcasing their skills and experience.",
     iconBg: "bg-blue-50",
     iconColor: "text-blue-600",
     hoverBg: "group-hover:bg-blue-600",
@@ -35,8 +35,8 @@ const features = [
   },
   {
     icon: MdCreditCard,
-    title: "Secure Payments",
-    desc: "Safe and transparent payment process for every service.",
+    title: "Transparent Pricing",
+    desc: "Compare prices and choose the best worker for your budget.",
     iconBg: "bg-purple-50",
     iconColor: "text-purple-600",
     hoverBg: "group-hover:bg-purple-600",
@@ -45,8 +45,8 @@ const features = [
   },
   {
     icon: MdHeadsetMic,
-    title: "24/7 Customer Support",
-    desc: "Our support team is always available to help you.",
+    title: "Customer Support",
+    desc: "Our support team is available to help you with any questions.",
     iconBg: "bg-pink-50",
     iconColor: "text-pink-600",
     hoverBg: "group-hover:bg-pink-600",

@@ -209,8 +209,7 @@ const Testimonials = () => {
             What Our Customers Say
           </h2>
           <p className="text-gray-500 text-sm font-sans max-w-md mx-auto leading-relaxed">
-            Real experiences from customers who hired trusted professionals
-            through Hirely.
+            See what our customers have to say about their experience with Hirely.
           </p>
         </div>
 
@@ -255,25 +254,6 @@ const Testimonials = () => {
           </div>
         )}
 
-        {/* ── View All Button ── */}
-        {!loading && !error && reviews.length > 0 && (
-          <div
-            className="text-center mt-12"
-            style={{
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(20px)",
-              transition:
-                "opacity 0.8s cubic-bezier(.22,1,.36,1) 0.6s, transform 0.8s cubic-bezier(.22,1,.36,1) 0.6s",
-            }}
-          >
-            <a
-              href="/reviews"
-              className="inline-block bg-[#0b1628] hover:bg-slate-700 active:scale-95 text-white font-sans font-semibold px-8 py-3 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg"
-            >
-              View All Reviews →
-            </a>
-          </div>
-        )}
       </div>
     </section>
   );

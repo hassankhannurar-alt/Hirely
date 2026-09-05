@@ -1,82 +1,8 @@
 import { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import logo from "../assets/logo.png";
 
-// Bannu ke mukhtalif ilaqon ke sath updated testimonials array
-const testimonials = [
-  {
-    name: "Ahmed Khan",
-    city: "Mandan, Bannu",
-    initials: "AK",
-    review:
-      "Hirely helped me find the perfect contractor for my renovation project within 24 hours.",
-  },
-  {
-    name: "Ali Raza",
-    city: "Bannu City",
-    initials: "AR",
-    review:
-      "Excellent platform. Very professional workers and seamless payment tracking.",
-  },
-  {
-    name: "Fatima Noor",
-    city: "Nurar, Bannu",
-    initials: "FN",
-    review:
-      "The electrician arrived on time and completed everything perfectly. Highly recommended!",
-  },
-  {
-    name: "Usman Tariq",
-    city: "Surani, Bannu",
-    initials: "UT",
-    review:
-      "Very smooth experience from booking to completion. Will definitely use it again.",
-  },
-  {
-    name: "Sara Ahmed",
-    city: "Mamashkhel, Bannu",
-    initials: "SA",
-    review:
-      "Highly recommended for local freelance talent. Great customer support team.",
-  },
-  {
-    name: "Bilal Hassan",
-    city: "Kala Kala Khel, Bannu",
-    initials: "BH",
-    review:
-      "Affordable pricing with highly skilled professionals. Saved me a lot of time.",
-  },
-  {
-    name: "Hina Malik",
-    city: "Masti Khan, Bannu",
-    initials: "HM",
-    review:
-      "I found a great interior designer within an hour. Excellent response rate.",
-  },
-  {
-    name: "Danish Ali",
-    city: "Kaki, Bannu",
-    initials: "DA",
-    review:
-      "Fast service, secure process, and trustworthy workers. 5 stars from my side!",
-  },
-  {
-    name: "Zain Khan",
-    city: "Mirakhel, Bannu",
-    initials: "ZK",
-    review:
-      "Amazing quality. I'll definitely use Hirely again for my upcoming software projects.",
-  },
-  {
-    name: "Ayesha Imran",
-    city: "Janikhel, Bannu",
-    initials: "AI",
-    review:
-      "Everything was handled professionally. Finding vetted talent in Bannu is now so easy.",
-  },
-];
-
-// Stagger child elements smoothly inside both sides after they finish sliding
 const contentContainerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -94,19 +20,22 @@ const itemVariants = {
   },
 };
 
-export default function Login({ onNavigate }) {
+export default function Login() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [form, setForm] = useState({ email: "", password: "" });
   const [showPass, setShowPass] = useState(false);
   const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
   const [alert, setAlert] = useState({ type: "", msg: "" });
 
-  const [currentReview, setCurrentReview] = useState(testimonials[0]);
-
   useEffect(() => {
-    const randomIndex = Math.floor(Math.random() * testimonials.length);
-    setCurrentReview(testimonials[randomIndex]);
-  }, []);
+    if (location.state?.expired) {
+      setAlert({ type: "error", msg: "Your session has expired. Please login again." });
+    } else if (location.state?.booking) {
+      setAlert({ type: "booking", msg: "Please sign in to book this worker. It only takes a second!" });
+    }
+  }, [location.state]);
 
   const handle = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -123,11 +52,26 @@ export default function Login({ onNavigate }) {
       });
       const data = await res.json();
       if (res.ok) {
-        if (remember) localStorage.setItem("hr_email", form.email);
+        // Save JWT Token
+        localStorage.setItem("token", data.token);
+
+        // Save Logged In User
+        localStorage.setItem("userInfo", JSON.stringify(data.user));
+
+        // Remember email
+        if (remember) {
+          localStorage.setItem("hr_email", form.email);
+        }
+
         setAlert({
           type: "success",
-          msg: data.message || "Welcome back! You're now signed in.",
+          msg: data.message || "User logged in successfully",
         });
+
+        // Redirect to Dashboard
+        setTimeout(() => {
+          navigate("/dashboard");
+        }, 1000);
       } else {
         setAlert({
           type: "error",
@@ -200,56 +144,45 @@ export default function Login({ onNavigate }) {
                 your business.
               </motion.p>
 
-              {/* Stats */}
+              {/* Features */}
               <motion.div
                 variants={itemVariants}
-                className="flex items-center gap-4 bg-white/[0.12] border border-white/10 rounded-2xl px-5 py-4 mb-8 backdrop-blur-sm shadow-inner"
+                className="flex flex-col gap-3"
               >
                 {[
-                  ["50K+", "Skilled Workers"],
-                  ["12K+", "Projects Done"],
-                  ["98%", "Satisfaction"],
-                ].map(([num, lbl], i, arr) => (
-                  <div key={lbl} className="flex items-center gap-4 flex-1">
-                    <div className="flex flex-col items-center flex-1">
-                      <span className="text-xl font-extrabold tracking-tight">
-                        {num}
-                      </span>
-                      <span className="text-[10px] text-slate-100/70 text-center mt-0.5 whitespace-nowrap">
-                        {lbl}
-                      </span>
+                  ["Find Skilled Workers", "Browse verified professionals in your area"],
+                  ["Easy Booking", "Book services in just a few clicks"],
+                  ["Trusted Reviews", "Read real feedback from other clients"],
+                ].map(([title, desc], i) => (
+                  <div key={title} className="flex items-start gap-3 bg-white/[0.12] border border-white/10 rounded-xl px-4 py-3 backdrop-blur-sm">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/20 shrink-0 mt-0.5">
+                      <svg className="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <div>
+                      <span className="text-sm font-semibold text-white">{title}</span>
+                      <p className="text-xs text-slate-200/70 mt-0.5">{desc}</p>
                     </div>
-                    {i < arr.length - 1 && (
-                      <div className="w-px h-8 bg-white/20" />
-                    )}
                   </div>
                 ))}
               </motion.div>
             </div>
 
-            {/* Testimonial */}
+            {/* Trust note */}
             <motion.div
               variants={itemVariants}
-              whileHover={{ y: -3 }}
               className="relative bg-white/15 border border-white/20 rounded-2xl p-5 shadow-lg backdrop-blur-md"
             >
-              <div className="flex text-amber-300 mb-3 text-xs tracking-wider">
-                ★★★★★
-              </div>
-              <p className="text-sm text-white/95 italic leading-relaxed mb-4">
-                "{currentReview.review}"
-              </p>
-              <div className="flex items-center gap-3 pt-3 border-t border-white/10">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-white to-slate-100 text-[#0b1628] flex items-center justify-center text-xs font-bold flex-shrink-0 shadow-md">
-                  {currentReview.initials}
+              <div className="flex items-center gap-3 mb-3">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/20">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" className="text-white">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
                 </div>
                 <div>
-                  <div className="text-sm font-semibold">
-                    {currentReview.name}
-                  </div>
-                  <div className="text-xs text-slate-200 mt-0.5">
-                    Client, {currentReview.city}
-                  </div>
+                  <p className="text-sm font-semibold text-white">Secure & Trusted Platform</p>
+                  <p className="text-xs text-slate-200/70">Your data is protected with industry-standard security</p>
                 </div>
               </div>
             </motion.div>
@@ -277,58 +210,6 @@ export default function Login({ onNavigate }) {
               <p className="text-slate-500 text-sm">
                 Enter your credentials to access your account
               </p>
-            </motion.div>
-
-            {/* Social buttons */}
-            <motion.div
-              variants={itemVariants}
-              className="grid grid-cols-2 gap-3 mb-5"
-            >
-              <button
-                type="button"
-                className="flex items-center justify-center gap-2 py-2.5 px-3 border border-slate-200 rounded-xl bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 hover:shadow-sm transition-all cursor-pointer font-serif"
-              >
-                <svg width="17" height="17" viewBox="0 0 24 24">
-                  <path
-                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                    fill="#4285F4"
-                  />
-                  <path
-                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                    fill="#34A853"
-                  />
-                  <path
-                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                    fill="#FBBC05"
-                  />
-                  <path
-                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                    fill="#EA4335"
-                  />
-                </svg>
-                Google
-              </button>
-              <button
-                type="button"
-                className="flex items-center justify-center gap-2 py-2.5 px-3 border border-slate-200 rounded-xl bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 hover:shadow-sm transition-all cursor-pointer font-serif"
-              >
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="#0A66C2">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                </svg>
-                LinkedIn
-              </button>
-            </motion.div>
-
-            {/* Divider */}
-            <motion.div
-              variants={itemVariants}
-              className="flex items-center gap-3 mb-6"
-            >
-              <div className="flex-1 h-px bg-slate-200" />
-              <span className="text-xs text-slate-400 font-medium whitespace-nowrap">
-                or sign in with email
-              </span>
-              <div className="flex-1 h-px bg-slate-200" />
             </motion.div>
 
             {/* Alert */}
@@ -525,72 +406,12 @@ export default function Login({ onNavigate }) {
             >
               Don't have an account?{" "}
               <button
-                onClick={() => onNavigate?.("register")}
+                onClick={() => navigate("/register")}
                 className="text-[#0b1628] font-bold hover:underline bg-transparent border-none cursor-pointer p-0 text-sm font-serif"
               >
                 Create one free
               </button>
             </motion.p>
-
-            {/* Trust badges */}
-            <motion.div
-              variants={itemVariants}
-              className="flex items-center justify-center gap-3 mt-6 pt-5 border-t border-slate-100"
-            >
-              {[
-                [
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  </svg>,
-                  "SSL Secured",
-                ],
-                [
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <rect x="3" y="11" width="18" height="11" rx="2" />
-                    <path d="M7 11V7a5 5 0 0110 0v4" />
-                  </svg>,
-                  "256-bit Encryption",
-                ],
-                [
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
-                    <polyline points="22 4 12 14.01 9 11.01" />
-                  </svg>,
-                  "GDPR Compliant",
-                ],
-              ].map(([icon, label], i, arr) => (
-                <div key={label} className="flex items-center gap-1.5">
-                  <span className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
-                    <span className="text-slate-400">{icon}</span>
-                    {label}
-                  </span>
-                  {i < arr.length - 1 && (
-                    <span className="w-1 h-1 rounded-full bg-slate-300" />
-                  )}
-                </div>
-              ))}
-            </motion.div>
           </motion.div>
         </motion.div>
       </div>

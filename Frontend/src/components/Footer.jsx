@@ -222,11 +222,11 @@ const Footer = () => {
               </h4>
               <ul className="space-y-3.5 text-[14.5px]">
                 {[
-                  { label: "Find Workers", path: "/worker" },
-                  { label: "Home Repair", path: "#" },
-                  { label: "Electrical", path: "#" },
-                  { label: "Plumbing", path: "#" },
-                  { label: "Cleaning", path: "#" },
+                  { label: "Find Workers", path: "/find-workers" },
+                  { label: "Plumbing", path: "/find-workers?skills=plumbing" },
+                  { label: "Electrical", path: "/find-workers?skills=electrical" },
+                  { label: "Cleaning", path: "/find-workers?skills=cleaning" },
+                  { label: "Carpentry", path: "/find-workers?skills=carpentry" },
                 ].map((link, idx) => (
                   <li key={idx}>
                     <Link
@@ -247,10 +247,10 @@ const Footer = () => {
               </h4>
               <ul className="space-y-3.5 text-[14.5px]">
                 {[
-                  { label: "About Hirely", path: "#" },
-                  { label: "How It Works", path: "#" },
+                  { label: "About Hirely", path: "/about" },
+                  { label: "Find Workers", path: "/find-workers" },
                   { label: "Join as Worker", path: "/register" },
-                  { label: "Post a Job", path: "/register" },
+                  { label: "Contact Us", path: "/contact" },
                   { label: "Privacy Policy", path: "#" },
                 ].map((link, idx) => (
                   <li key={idx}>
@@ -338,6 +338,36 @@ const Footer = () => {
             </div>
           </FadeIn>
         </div>
+
+        {/* Co-Founder Section */}
+        <FadeIn direction="up" delay={0.15}>
+          <div className="py-10 border-b border-white/20">
+            <h4 className="text-white font-bold text-[13px] mb-6 tracking-widest uppercase border-b border-white/20 pb-2 w-fit">
+              Meet the Co-Founder
+            </h4>
+            <div className="flex items-center gap-5">
+              <div className="relative shrink-0">
+                <img
+                  src="/profile.jpeg"
+                  alt="Muhammad Hassan Khan"
+                  className="w-16 h-16 rounded-2xl object-cover border-2 border-white/30 shadow-lg"
+                />
+                <span className="absolute -bottom-1.5 -right-1.5 w-5 h-5 bg-emerald-400 rounded-full border-2 border-[#0b1628] flex items-center justify-center">
+                  <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+              <div>
+                <p className="text-white font-bold text-[15px] leading-tight">Muhammad Hassan Khan</p>
+                <p className="text-white/60 text-[12px] font-medium mt-0.5">Co-Founder &amp; Lead Developer, Hirely</p>
+                <p className="text-white/50 text-[11px] mt-1.5 max-w-xs leading-relaxed">
+                  Passionate about connecting local talent with opportunity. Built Hirely to empower skilled workers and simplify service hiring across Pakistan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
 
         {/* Professional Meta Footprint */}
         <FadeIn direction="up" delay={0.2}>

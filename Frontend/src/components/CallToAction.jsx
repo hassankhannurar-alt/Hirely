@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const checks = [
-  "Verified Workers",
+  "Professional Profiles",
   "Fast Booking",
-  "Affordable Prices",
+  "Transparent Pricing",
   "Trusted Reviews",
 ];
 
@@ -119,7 +119,7 @@ const CallToAction = () => {
 
               {/* Secondary Button */}
               <button
-                onClick={() => navigate("/become-worker")}
+                onClick={() => navigate("/register")}
                 className="group w-full lg:w-72 flex items-center justify-center gap-2 bg-transparent hover:bg-white/10 active:scale-95 text-white font-sans font-bold text-sm px-8 py-4 rounded-xl border border-white/25 hover:border-white/50 hover:-translate-y-0.5 transition-all duration-300"
               >
                 <svg className="w-4 h-4 text-white group-hover:translate-x-0.5 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -136,7 +136,7 @@ const CallToAction = () => {
                   transition: "opacity 0.8s cubic-bezier(.22,1,.36,1) 0.6s",
                 }}
               >
-                Join 500+ professionals already on Hirely
+                Join our growing community of skilled professionals
               </p>
             </div>
 

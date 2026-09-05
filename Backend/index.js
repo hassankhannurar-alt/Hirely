@@ -6,6 +6,8 @@ import profileRoutes from "./routes/profileRoutes.js";
 import workerRoutes from "./routes/workerRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 
 dotenv.config();
 const app = express();
@@ -27,6 +29,8 @@ app.use("/profile", profileRoutes);
 app.use("/worker", workerRoutes);
 app.use("/booking", bookingRoutes);
 app.use("/review", reviewRoutes);
+app.use("/notification", notificationRoutes);
+app.use("/admin", adminRoutes);
 
 try {
   await connectDB();

@@ -4,6 +4,8 @@ const workerSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Profile",
+    required: true,
+    unique: true,
   },
   category: [String],
   location: {
