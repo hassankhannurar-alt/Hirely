@@ -234,7 +234,7 @@ const Contact = () => {
                 label: "Supervisor",
                 value: (
                   <p className="text-gray-800 font-semibold">
-                    Prof. Naqeeb Ullah Khan
+                    Prof. Naqib Ullah Khan
                   </p>
                 ),
               },
